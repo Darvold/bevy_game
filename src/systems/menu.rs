@@ -73,7 +73,7 @@ pub fn menu_buttons(
     mut interaction_query: Query<(&Interaction, &Children), (Changed<Interaction>, With<Button>)>,
     text_query: Query<&Text>,
     mut next_state: ResMut<NextState<AppState>>,
-    mut exit: MessageWriter<AppExit>,
+    mut exit: EventWriter<AppExit>,
 ) {
     for (interaction, children) in interaction_query.iter_mut() {
         if *interaction == Interaction::Pressed {
@@ -88,7 +88,7 @@ pub fn menu_buttons(
                     next_state.set(AppState::Game);
                 }
                 "Выход" => {
-                    exit.write(AppExit::Success);
+                    exit.send(AppExit::Success);
                 }
                 _ => {}
             }
