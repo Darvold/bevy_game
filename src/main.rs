@@ -1,0 +1,34 @@
+// main.rs
+use bevy::prelude::*;
+
+mod components;
+mod resources;
+mod systems;
+
+use resources::{AppState, InputConfig};
+use systems::menu::{menu_buttons, setup_main_menu};
+use systems::pause::{handle_escape, pause_buttons, spawn_pause_menu};
+use systems::player::{apply_movement, player_input, setup as setup_game};
+
+fn main() {
+    App::new()
+        .add_plugins(DefaultPlugins.set(WindowPlugin {
+            primary_window: Some(Window {
+                title: "Dead Town".to_string(),
+                ..default()
+            }),
+            ..default()
+        }))
+        .init_resource::<InputConfig>()
+        .init_state::<AppState>()
+        // OnEnter сам вызывает setup_main_menu при входе в MainMenu
+        .add_systems(OnEnter(AppState::MainMenu), setup_main_menu)
+        .add_systems(Update, menu_buttons.run_if(in_state(AppState::MainMenu)))
+        .add_systems(OnEnter(AppState::Game), setup_game)
+        .add_systems(Update, (player_input, apply_movement).run_if(in_state(AppState::Game)))
+        .add_systems(OnEnter(AppState::Paused), spawn_pause_menu)
+        .add_systems(Update, pause_buttons.run_if(in_state(AppState::Paused)))
+        .add_systems(Update, handle_escape.run_if(in_state(AppState::Game)))
+        .add_systems(Update, handle_escape.run_if(in_state(AppState::Paused)))
+        .run();
+}

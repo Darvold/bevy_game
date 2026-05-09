@@ -1,0 +1,16 @@
+[package]
+name = "dead_town"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Для 2D-игры мы отключаем всё лишнее, включая 3D-рендер
+bevy = { version = "0.18", default-features = false, features = ["2d", "dynamic_linking", "bevy_ui", "bevy_ui_render"]  }
+
+[profile.dev]
+# Небольшая оптимизация для твоего кода
+opt-level = 1
+
+# А вот для зависимостей (то есть для самого Bevy) — максимальная скорость
+[profile.dev.package."*"]
+opt-level = 3
