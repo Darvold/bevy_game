@@ -21,6 +21,7 @@ fn main() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Dead Town".to_string(),
+                visible: true,
                 ..default()
             }),
             ..default()
@@ -28,6 +29,7 @@ fn main() {
         .init_resource::<InputConfig>()
         .init_state::<AppState>()
         // OnEnter сам вызывает setup_main_menu при входе в MainMenu
+        .add_systems(Startup, setup_main_menu)
         .add_systems(OnEnter(AppState::MainMenu), setup_main_menu)
         .add_systems(OnExit(AppState::MainMenu), despawn_ui)
         .add_systems(Update, menu_buttons.run_if(in_state(AppState::MainMenu)))
