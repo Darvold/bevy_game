@@ -30,3 +30,7 @@ impl Default for InputConfig {
         Self { bindings, base_speed: 200.0, sprint_multiplier: 1.8 }
     }
 }
+
+/// Маркер для UI-элементов, которые нужно удалять при смене состояния
+#[derive(Component)]
+pub struct UiRoot;

@@ -1,6 +1,6 @@
 // systems/menu.rs
 use bevy::prelude::*;
-use crate::resources::AppState;
+use crate::resources::{AppState, UiRoot};
 use bevy::app::AppExit;
 /// Создаём UI главного меню
 pub fn setup_main_menu(mut commands: Commands) {
@@ -15,6 +15,7 @@ pub fn setup_main_menu(mut commands: Commands) {
             row_gap: Val::Px(20.0),
             ..default()
         },
+        UiRoot,
     ))
         .with_children(|parent| {
             parent.spawn((

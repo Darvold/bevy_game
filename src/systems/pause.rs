@@ -1,22 +1,9 @@
 // systems/pause.rs
 use bevy::prelude::*;
-use crate::resources::AppState;
+use crate::resources::{AppState, UiRoot};
 
 /// Создаём UI паузы
 pub fn spawn_pause_menu(mut commands: Commands) {
-    // Полупрозрачный фон
-    commands.spawn((
-        Node {
-            width: Val::Percent(100.0),
-            height: Val::Percent(100.0),
-            display: Display::Flex,
-            position_type: PositionType::Absolute,
-            ..default()
-        },
-        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.5)),
-    ));
-
-    // Контейнер с кнопками по центру
     commands.spawn((
         Node {
             width: Val::Percent(100.0),
@@ -29,6 +16,8 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             row_gap: Val::Px(20.0),
             ..default()
         },
+        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.5)),
+        UiRoot,
     ))
         .with_children(|parent| {
             // Заголовок
