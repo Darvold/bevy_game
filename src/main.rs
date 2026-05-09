@@ -12,7 +12,7 @@ use systems::player::{apply_movement, player_input, setup as setup_game};
 
 fn despawn_ui(mut commands: Commands, query: Query<Entity, With<UiRoot>>) {
     for entity in query.iter() {
-        commands.entity(entity).despawn_recursive();
+        commands.entity(entity).despawn();
     }
 }
 
