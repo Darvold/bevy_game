@@ -2,16 +2,24 @@
 use bevy::prelude::*;
 use std::collections::HashMap;
 
-/// Состояния игры (главное меню, игра, пауза)
 #[derive(States, Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum AppState {
     #[default]
+    Loading,      // ← теперь стартовое состояние
     MainMenu,
     Game,
     Paused,
+    GameOver,
 }
 
-/// Настройки управления
+#[derive(Component)]
+pub struct UiRoot;
+
+#[derive(Resource)]
+pub struct UiFont {
+    pub handle: Handle<Font>,
+}
+
 #[derive(Resource)]
 pub struct InputConfig {
     pub bindings: HashMap<String, Vec<KeyCode>>,
@@ -27,10 +35,10 @@ impl Default for InputConfig {
         bindings.insert("MoveLeft".to_string(), vec![KeyCode::KeyA, KeyCode::ArrowLeft]);
         bindings.insert("MoveRight".to_string(), vec![KeyCode::KeyD, KeyCode::ArrowRight]);
         bindings.insert("Sprint".to_string(), vec![KeyCode::ShiftLeft, KeyCode::ShiftRight]);
-        Self { bindings, base_speed: 200.0, sprint_multiplier: 1.8 }
+        Self {
+            bindings,
+            base_speed: 200.0,
+            sprint_multiplier: 1.8,
+        }
     }
 }
-
-/// Маркер для UI-элементов, которые нужно удалять при смене состояния
-#[derive(Component)]
-pub struct UiRoot;

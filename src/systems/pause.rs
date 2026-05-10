@@ -1,9 +1,12 @@
 // systems/pause.rs
 use bevy::prelude::*;
-use crate::resources::{AppState, UiRoot};
+use crate::resources::{AppState, UiFont};
 
 /// Создаём UI паузы
-pub fn spawn_pause_menu(mut commands: Commands) {
+pub fn spawn_pause_menu(mut commands: Commands, font: Res<UiFont>) {
+    let font_handle = font.handle.clone();
+
+    // Единый контейнер — и фон, и кнопки внутри ОДНОЙ сущности
     commands.spawn((
         Node {
             width: Val::Percent(100.0),
@@ -17,13 +20,17 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             ..default()
         },
         BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.5)),
-        UiRoot,
+        DespawnOnExit(AppState::Paused), // ← ОДИН DespawnOnExit на корне
     ))
         .with_children(|parent| {
             // Заголовок
             parent.spawn((
                 Text::new("Пауза"),
-                TextFont { font_size: 48.0, ..default() },
+                TextFont {
+                    font: font_handle.clone(),
+                    font_size: 48.0,
+                    ..default()
+                },
                 TextColor(Color::WHITE),
             ));
 
@@ -38,7 +45,11 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             ))
                 .with_child((
                     Text::new("Продолжить"),
-                    TextFont { font_size: 30.0, ..default() },
+                    TextFont {
+                        font: font_handle.clone(),
+                        font_size: 30.0,
+                        ..default()
+                    },
                     TextColor(Color::WHITE),
                 ));
 
@@ -53,7 +64,11 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             ))
                 .with_child((
                     Text::new("Настройки"),
-                    TextFont { font_size: 30.0, ..default() },
+                    TextFont {
+                        font: font_handle.clone(),
+                        font_size: 30.0,
+                        ..default()
+                    },
                     TextColor(Color::WHITE),
                 ));
 
@@ -68,7 +83,11 @@ pub fn spawn_pause_menu(mut commands: Commands) {
             ))
                 .with_child((
                     Text::new("Выход в меню"),
-                    TextFont { font_size: 30.0, ..default() },
+                    TextFont {
+                        font: font_handle.clone(),
+                        font_size: 30.0,
+                        ..default()
+                    },
                     TextColor(Color::WHITE),
                 ));
         });
@@ -96,7 +115,7 @@ pub fn pause_buttons(
     }
 }
 
-/// Обработка ESC — переключение между Game и Paused
+/// Обработка ESC
 pub fn handle_escape(
     keyboard: Res<ButtonInput<KeyCode>>,
     current_state: Res<State<AppState>>,

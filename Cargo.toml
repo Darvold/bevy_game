@@ -5,7 +5,8 @@ edition = "2021"
 
 [dependencies]
 # Для 2D-игры мы отключаем всё лишнее, включая 3D-рендер
-bevy = { version = "0.18", default-features = false, features = ["2d", "dynamic_linking", "bevy_ui", "bevy_ui_render"]  }
+bevy = { version = "0.18", features = ["dynamic_linking", "track_location"]  }
+rand = "0.9.4"
 
 [profile.dev]
 # Небольшая оптимизация для твоего кода
